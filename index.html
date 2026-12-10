@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Minecraft Bedrock Edition command simulator with autocomplete and validation powered by mojang-commands.">
+  <title>Minecraft Bedrock Command Simulator</title>
+  <link rel="preload" href="fonts/Monocraft.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- In-game world backdrop -->
+  <div class="game-bg" aria-hidden="true"></div>
+  <div class="game-shade" aria-hidden="true"></div>
+
+  <div class="chat-screen">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-title">Bedrock Command Simulator</span>
+        <span class="brand-status" id="dataStatus">Loading command data…</span>
+      </div>
+      <button type="button" id="clearChatBtn" class="mc-btn mc-btn-danger">Clear Chat</button>
+    </header>
+
+    <main class="chat-log" id="chatLog" aria-live="polite" aria-label="Chat history"></main>
+
+    <footer class="chat-footer">
+      <div class="suggestions" id="suggestions" hidden>
+        <div class="suggestion-hints" id="suggestionHints"></div>
+        <ul class="suggestion-list" id="suggestionList" role="listbox" aria-label="Command suggestions"></ul>
+        <div class="suggestion-more" id="suggestionMore"></div>
+      </div>
+
+      <form class="input-bar" id="inputForm" autocomplete="off">
+        <div class="input-shell">
+          <div class="input-mirror" id="inputMirror" aria-hidden="true"></div>
+          <input
+            id="cmdInput"
+            class="cmd-input"
+            type="text"
+            spellcheck="false"
+            autocapitalize="off"
+            autocorrect="off"
+            enterkeyhint="send"
+            placeholder="Type / to start a command…"
+            aria-label="Command input"
+            aria-autocomplete="list"
+            aria-controls="suggestionList">
+        </div>
+        <button type="submit" class="mc-btn send-btn" id="sendBtn">Send</button>
+      </form>
+
+      <div class="key-hints">↑↓ suggestions / history &nbsp;·&nbsp; Tab complete &nbsp;·&nbsp; Enter send &nbsp;·&nbsp; Esc close suggestions</div>
+    </footer>
+  </div>
+
+  <!-- Clear Chat confirmation dialog -->
+  <div class="modal-overlay" id="clearModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle" aria-describedby="clearModalText">
+      <h2 id="clearModalTitle" class="modal-title">Clear chat history?</h2>
+      <p id="clearModalText" class="modal-text">Are you sure you want to clear the chat history?</p>
+      <div class="modal-actions">
+        <button type="button" class="mc-btn" id="cancelClearBtn">Cancel</button>
+        <button type="button" class="mc-btn mc-btn-danger" id="confirmClearBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">This command simulator requires JavaScript to run.</div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

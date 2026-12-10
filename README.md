@@ -1,3 +1,7 @@
+> [!NOTE]
+> This is not associated with Mojang
+
+
 # Minecraft Bedrock Command Simulator
 
 A web-based simulator that recreates the **Minecraft Bedrock Edition command interface** —

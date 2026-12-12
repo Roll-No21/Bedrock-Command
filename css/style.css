@@ -105,6 +105,14 @@ body {
   min-width: 0;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .brand-title {
   font-weight: 700;
   font-size: 17px;
@@ -113,6 +121,17 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.brand-version {
+  font-size: 11px;
+  color: #9dff9d;
+  background: rgba(85, 255, 85, 0.1);
+  border: 1px solid rgba(85, 255, 85, 0.4);
+  border-radius: 2px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  text-shadow: var(--shadow-text);
 }
 
 .brand-status {
@@ -565,5 +584,10 @@ body {
 @media (max-width: 380px) {
   .brand-status {
     display: none;
+  }
+
+  .brand-version {
+    font-size: 10px;
+    padding: 2px 6px;
   }
 }

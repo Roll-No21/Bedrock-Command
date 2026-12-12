@@ -8,6 +8,17 @@ in this repository.
 > This is a simulator: commands are validated and previewed, never executed in a real
 > Minecraft world. It runs fully static — no backend — so it works on **GitHub Pages**.
 
+> Command data is updated for **Minecraft Bedrock Edition 1.26.70.23 Preview**.
+
+## Disclaimer
+
+This is an **unofficial, fan-made** project for educational and entertainment purposes.
+It is **not** associated with, endorsed by, or affiliated with **Mojang Studios** or
+**Microsoft** in any way. *Minecraft* is a trademark of Mojang Studios; references to
+Minecraft and Mojang are used here for identification purposes only. This project ships
+no Mojang assets — the pixel font is [Monocraft](https://github.com/IdreesInc/Monocraft)
+(OFL-1.1) and the backdrop is AI-generated artwork.
+
 ## Features
 
 - **In-game look & feel** — translucent chat over a voxel world backdrop, Monocraft
@@ -26,6 +37,9 @@ in this repository.
   Clicking inserts at the correct cursor position (replace the current word, or append
   the next argument when the word is already complete) for sequential command building:
   `/give` → click `@p` → `/give @p` → item suggestions appear → click `apple` → …
+  Matching follows the in-game suggestion box: values also match on their word parts, so
+  `eg` suggests `egg` *and* `spawn_egg`, `skele` suggests `skeleton` *and*
+  `wither_skeleton` (direct prefixes rank first).
   Nested `execute … run <command>` chains autocomplete recursively.
 - **Ghost template** — like the in-game input, grey `<player> <itemName> [amount] …`
   template text shows what the current command expects next.

@@ -569,13 +569,46 @@ function chainCandidates(db, nestedTokens, kind) {
 
 function filterByPrefix(items, prefix) {
   if (!prefix) return items;
+  const scored = [];
+  for (const it of items) {
+    const rank = candidateMatchRank(it.text, prefix);
+    if (rank >= 0) scored.push({ it, rank });
+  }
+  // Direct prefixes first, then word-start matches (like the in-game suggestion
+  // box: "eg" also matches spawn_egg, "skele" also matches wither_skeleton).
+  // Inside a rank, shorter identifiers first so core values (spawn_egg) surface
+  // before their compounds (allay_spawn_egg); stable within equal keys.
+  const bareKey = (text) => text.toLowerCase().replace(/^minecraft:/, '');
+  scored.sort((a, b) => {
+    if (a.rank !== b.rank) return a.rank - b.rank;
+    const ka = bareKey(a.it.text);
+    const kb = bareKey(b.it.text);
+    if (ka.length !== kb.length) return ka.length - kb.length;
+    if (ka !== kb) return ka < kb ? -1 : 1;
+    return a.it.text.length - b.it.text.length;
+  });
+  return scored.map((s) => s.it);
+}
+
+const WORD_SPLIT = /[_:\-.]+/;
+
+/**
+ * Rank one suggestion against the word being typed:
+ *   0 = value starts with the prefix (or its bare name after "minecraft:")
+ *   1 = a word inside the value starts with the prefix (after _ : . -)
+ *  -1 = no match
+ */
+function candidateMatchRank(text, prefix) {
+  if (!prefix) return 0;
   const p = prefix.toLowerCase();
-  return items.filter(
-    (it) =>
-      it.text.toLowerCase().startsWith(p) ||
-      // allow "plains" to match "minecraft:plains"
-      (it.text.includes(':') && it.text.slice(it.text.indexOf(':') + 1).toLowerCase().startsWith(p))
-  );
+  const t = text.toLowerCase();
+  if (t.startsWith(p)) return 0;
+  const colon = t.indexOf(':');
+  if (colon >= 0 && t.slice(colon + 1).startsWith(p)) return 0;
+  for (const w of t.split(WORD_SPLIT)) {
+    if (w && w.startsWith(p)) return 1;
+  }
+  return -1;
 }
 
 function exactMatch(items, word) {

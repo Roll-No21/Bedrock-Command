@@ -40,6 +40,9 @@ export function initApp(db, loadError = null) {
   let lastFocused = null;
 
   // ---- boot --------------------------------------------------------------
+  const gameVersionEl = document.getElementById('gameVersion');
+  const gameVersion = gameVersionEl ? gameVersionEl.textContent.trim() : '';
+  const versionNote = gameVersion ? ` (${gameVersion})` : '';
   if (loadError) {
     dataStatus.textContent = 'Data error';
     dataStatus.classList.add('status-error');
@@ -49,10 +52,13 @@ export function initApp(db, loadError = null) {
     const st = db.stats;
     dataStatus.textContent = `${st.commands} commands · ${st.enums} enums`;
     systemEntry(
-      `Command data loaded from mojang-commands.json — ${st.commands} commands, ` +
+      `Command data loaded from mojang-commands.json${versionNote} — ${st.commands} commands, ` +
         `${st.aliases} aliases, ${st.enums} enums (${st.enumValues} values). Type / to begin.`
     );
-    systemEntry('This is a simulator: commands are validated against the file, not run in a world.');
+    systemEntry(
+      'This is a simulator: commands are validated against the file, not run in a world. ' +
+        'Unofficial fan project — not affiliated with Mojang.'
+    );
   }
 
   if (db && window.matchMedia('(pointer: fine)').matches) cmdInput.focus();
